@@ -5818,7 +5818,7 @@ function(...) {
     }
   
     # Roughly equivalent to tidyr::spread(values, name, value)
-    res <- stats::reshape(values, idvar = "submodule", timevar = "name", v.name = "value", direction = "wide")
+    res <- stats::reshape(values, idvar = "submodule", timevar = "name", v.names = "value", direction = "wide")
   
     # Set the column names, reshape prepends `value.` to path, url and branch
     colnames(res) <- gsub("value[.]", "", colnames(res))
