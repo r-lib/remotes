@@ -2,6 +2,9 @@
 
 * Replaced `mockery::stub()` with `testthat::local_mocked_bindings()`. Removed {mockery} as a suggested package (#804).
 
+* Installing packages with git submodules no longer warns about partial
+  argument matching when `options(warnPartialMatchArgs = TRUE)` is set (#745).
+
 # remotes 2.5.0
 
 * `install_github()` now uses credentials from the git

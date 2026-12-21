@@ -14,6 +14,16 @@ test_that("parse_submodules works with a single submodule", {
       stringsAsFactors = FALSE))
 })
 
+test_that("parse_submodules does not partially match arguments (#745)", {
+  withr::local_options(list(warnPartialMatchArgs = TRUE))
+  x <-
+'[submodule "foobar"]
+  path = baz
+  url = http://foo/bar'
+
+  expect_warning(parse_submodules(x), NA)
+})
+
 test_that("parse_submodules works multiple submodules", {
   y <-
 '[submodule "foobar"]
