@@ -72,3 +72,26 @@ test_that("install_bioc with xgit", {
   expect_true(!is.na(remote$sha) && nzchar(remote$sha))
   expect_true(!is.na(remote$branch) && nzchar(remote$branch))
 })
+
+test_that("bioconductor_release ignores r_universe_release_version", {
+  withr::local_envvar(c(R_BIOC_VERSION = NA))
+  local_mocked_bindings(
+    download = function(path, url, ...) {
+      writeLines(
+        c(
+          'r_universe_release_version: "3.23"',
+          'r_universe_devel_version: "3.24"',
+          'release_version: "3.23"',
+          'devel_version: "3.24"'
+        ),
+        path
+      )
+      path
+    },
+    .package = "remotes"
+  )
+
+  expect_equal(bioconductor_release(), "3.23")
+  remote <- bioc_remote("fgsea", git = "external")
+  expect_equal(remote$branch, "RELEASE_3_23")
+})

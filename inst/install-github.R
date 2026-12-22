@@ -3061,10 +3061,11 @@ function(...) {
   
   bioconductor_release <- function() {
     tmp <- tempfile()
+    on.exit(unlink(tmp), add = TRUE)
     download(tmp, download_url("bioconductor.org/config.yaml"), quiet = TRUE)
   
-    gsub("release_version:[[:space:]]+\"([[:digit:].]+)\"", "\\1",
-         grep("release_version:", readLines(tmp), value = TRUE))
+    sub("^release_version:[[:space:]]+\"([[:digit:].]+)\".*", "\\1",
+        grep("^release_version:", readLines(tmp, warn = FALSE), value = TRUE))
   }
   
   #' @export
